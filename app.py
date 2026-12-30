@@ -127,3 +127,22 @@ st.warning("Unusual revenue drop in 2023-24. Verification required.")
 st.warning("Loan repayment date appears before loan registration.")
 
 st.caption("Suspicious values are flagged, not modified.")
+import json
+
+st.subheader("Automatic Data Validation")
+
+with open("filings.json", "r", encoding="utf-8") as file:
+    raw_data = json.load(file)
+
+records = raw_data["filings"]
+
+st.metric("Original Filing Records", len(records))
+
+st.metric("Available Financial Years", len(financial_data))
+
+if len(timeline) < len(records):
+    st.info(
+        f"Records removed: {len(records) - len(timeline)}"
+    )
+else:
+    st.info("No reduction in filing records.")
